@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow</title>
+
+    <link rel="stylesheet" href="{% static 'habits/styles.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>HabitFlow</h1>
+
+        <h2>My Habits</h2>
+
+        {% for habit in habits %}
+
+            <div>
+                <h3>{{ habit.name }}</h3>
+
+                {% if habit.description %}
+                    <p>{{ habit.description }}</p>
+                {% endif %}
+
+                <small>Created: {{ habit.created_at }}</small>
+
+                <button
+                    type="button"
+                    class="complete-button"
+                    data-habit-id="{{ habit.id }}">
+
+                    {% if habit.completed_today %}
+                        Completed Today
+                    {% else %}
+                        Complete Today
+                    {% endif %}
+
+                </button>
+
+                <a href="{% url 'edit_habit' habit.id %}">
+                    Edit
+                </a>
+
+            </div>
+
+            <hr>
+
+        {% empty %}
+
+            <p>You have no habits yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <script src="{% static 'habits/habits.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Habit - HabitFlow</title>
+</head>
+
+<body>
+
+    <h1>HabitFlow</h1>
+
+    <h2>Create Habit</h2>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Habit name"
+            required>
+
+        <br><br>
+
+        <textarea
+            name="description"
+            placeholder="Description"></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Create Habit
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'index' %}">
+            Back to My Habits
+        </a>
+    </p>
+
+</body>
+
+</html>

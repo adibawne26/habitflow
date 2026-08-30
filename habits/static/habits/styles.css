@@ -1,50 +1,386 @@
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
 }
+
+
+/* Navigation */
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.nav-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+    text-decoration: none;
+}
+
+.logout-link {
+    color: #555;
+    text-decoration: none;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Main content */
 
 .container {
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
 
-.habit {
-    margin-bottom: 20px;
+
+/* Page header */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
 }
 
-button,
-a {
-    margin-top: 10px;
+.page-header h1 {
+    margin-bottom: 5px;
 }
+
+.subtitle {
+    margin-top: 0;
+    color: #666;
+}
+
+
+/* Add button */
+
+.add-button {
+    display: inline-block;
+    padding: 10px 16px;
+
+    background-color: #222;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.add-button:hover {
+    background-color: #444;
+}
+
+
+/* Habit cards */
+
+.habit-card {
+    background-color: white;
+
+    padding: 24px;
+    margin-bottom: 18px;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    transition: box-shadow 0.2s;
+}
+
+.habit-card:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.habit-card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #555;
+}
+
+.created {
+    font-size: 13px;
+    color: #888;
+}
+
+
+/* Habit actions */
+
+.habit-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.complete-button {
+    padding: 9px 14px;
+
+    border: 1px solid #222;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.complete-button:hover {
+    background-color: #444;
+}
+
+.complete-button.completed {
+    background-color: #ffffff;
+    color: #222;
+    border: 1px solid #222;
+}
+
+.complete-button.completed:hover {
+    background-color: #f0f0f0;
+}
+
+.edit-link {
+    display: inline-block;
+
+    padding: 8px 13px;
+
+    color: #444;
+    text-decoration: none;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+.edit-link:hover {
+    background-color: #f0f0f0;
+}
+
+
+/* Empty state */
+
+.empty-state {
+    background-color: white;
+
+    padding: 40px;
+    text-align: center;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.empty-state p {
+    color: #666;
+}
+
+
+/* Mobile */
 
 @media (max-width: 600px) {
 
-    body {
-        padding: 10px;
+    .container {
+        margin: 25px auto;
+        padding: 0 15px;
     }
 
-    h1 {
-        font-size: 28px;
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
     }
 
-    h2 {
-        font-size: 22px;
-    }
-
-    h3 {
-        font-size: 19px;
-    }
-
-    input,
-    textarea {
+    .add-button {
         width: 100%;
         box-sizing: border-box;
+        text-align: center;
     }
 
-    button,
-    a {
-        display: inline-block;
-        margin-top: 10px;
+    .habit-card {
+        padding: 18px;
     }
+
+    .habit-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .complete-button {
+        width: 100%;
+    }
+
+    .edit-link {
+        text-align: center;
+    }
+}
+
+/* Forms */
+
+.form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.form-card {
+    background-color: white;
+
+    padding: 30px;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.form-card h1 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.form-card form p {
+    margin-bottom: 20px;
+}
+
+.form-card label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+}
+
+.form-card input,
+.form-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: #222;
+}
+
+.primary-button {
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background-color: #444;
+}
+
+.back-link {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: #444;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile forms */
+
+@media (max-width: 600px) {
+
+    .form-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .primary-button {
+        width: 100%;
+    }
+
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Authentication */
+
+.auth-card {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.auth-footer {
+    margin-top: 24px;
+    color: #666;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #222;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    padding: 10px 12px;
+    margin-bottom: 20px;
+
+    background-color: #f8f8f8;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    color: #333;
 }

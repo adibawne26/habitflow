@@ -2,9 +2,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HabitFlow</title>
 
     <link rel="stylesheet" href="{% static 'habits/styles.css' %}">
@@ -12,53 +14,112 @@
 
 <body>
 
-    <div class="container">
+    <nav class="navbar">
 
-        <h1>HabitFlow</h1>
+        <div class="nav-container">
 
-        <h2>My Habits</h2>
+            <a href="{% url 'index' %}" class="logo">
+                HabitFlow
+            </a>
 
-        {% for habit in habits %}
+            <a href="{% url 'logout' %}" class="logout-link">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="container">
+
+        <div class="page-header">
 
             <div>
-                <h3>{{ habit.name }}</h3>
-
-                {% if habit.description %}
-                    <p>{{ habit.description }}</p>
-                {% endif %}
-
-                <small>Created: {{ habit.created_at }}</small>
-
-                <button
-                    type="button"
-                    class="complete-button"
-                    data-habit-id="{{ habit.id }}">
-
-                    {% if habit.completed_today %}
-                        Completed Today
-                    {% else %}
-                        Complete Today
-                    {% endif %}
-
-                </button>
-
-                <a href="{% url 'edit_habit' habit.id %}">
-                    Edit
-                </a>
-
+                <h1>My Habits</h1>
+                <p class="subtitle">
+                    Build better habits, one day at a time.
+                </p>
             </div>
 
-            <hr>
+            <a href="{% url 'create_habit' %}" class="add-button">
+                + Add Habit
+            </a>
 
-        {% empty %}
+        </div>
 
-            <p>You have no habits yet.</p>
 
-        {% endfor %}
+        <div class="habits-list">
 
-    </div>
+            {% for habit in habits %}
+
+                <div class="habit-card">
+
+                    <h2>{{ habit.name }}</h2>
+
+                    {% if habit.description %}
+                        <p class="description">
+                            {{ habit.description }}
+                        </p>
+                    {% endif %}
+
+                    <p class="created">
+                        Created: {{ habit.created_at }}
+                    </p>
+
+
+                    <div class="habit-actions">
+
+                        <button
+                            type="button"
+                            class="complete-button {% if habit.completed_today %}completed{% endif %}"
+                            data-habit-id="{{ habit.id }}">
+
+                            {% if habit.completed_today %}
+                                ✓ Completed Today
+                            {% else %}
+                                Complete Today
+                            {% endif %}
+
+                        </button>
+
+                        <a
+                            href="{% url 'edit_habit' habit.id %}"
+                            class="edit-link">
+                            Edit
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <h2>No habits yet</h2>
+
+                    <p>
+                        Create your first habit to get started.
+                    </p>
+
+                    <a
+                        href="{% url 'create_habit' %}"
+                        class="add-button">
+                        + Add Habit
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
 
     <script src="{% static 'habits/habits.js' %}"></script>
 
 </body>
+
 </html>

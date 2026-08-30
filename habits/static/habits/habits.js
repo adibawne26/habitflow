@@ -21,9 +21,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 if (data.completed) {
-                    button.innerText = "Completed Today";
+
+                    button.innerText = "✓ Completed Today";
+                    button.classList.add("completed");
+
                 } else {
+
                     button.innerText = "Complete Today";
+                    button.classList.remove("completed");
+
                 }
 
             });

@@ -1,46 +1,96 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Habit - HabitFlow</title>
+
+    <link rel="stylesheet" href="{% static 'habits/styles.css' %}">
 </head>
 
 <body>
 
-    <h1>HabitFlow</h1>
+    <nav class="navbar">
 
-    <h2>Edit Habit</h2>
+        <div class="nav-container">
 
-    <form method="post">
+            <a href="{% url 'index' %}" class="logo">
+                HabitFlow
+            </a>
 
-        {% csrf_token %}
+            <a href="{% url 'logout' %}" class="logout-link">
+                Logout
+            </a>
 
-        <input
-            type="text"
-            name="name"
-            value="{{ habit.name }}"
-            required>
+        </div>
 
-        <br><br>
+    </nav>
 
-        <textarea
-            name="description">{{ habit.description }}</textarea>
 
-        <br><br>
+    <main class="form-container">
 
-        <button type="submit">
-            Save
-        </button>
+        <div class="form-card">
 
-    </form>
+            <h1>Edit Habit</h1>
 
-    <p>
-        <a href="{% url 'index' %}">
-            Back to My Habits
-        </a>
-    </p>
+            <p class="form-subtitle">
+                Update your habit details.
+            </p>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Habit Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ habit.name }}"
+                        placeholder="e.g. Morning Exercise"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe your habit...">{{ habit.description }}</textarea>
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+                    Save Changes
+                </button>
+
+            </form>
+
+
+            <a href="{% url 'index' %}" class="back-link">
+                ← Back to My Habits
+            </a>
+
+        </div>
+
+    </main>
 
 </body>
 
